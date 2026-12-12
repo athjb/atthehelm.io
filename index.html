@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://app.convertkit.com https://app.kit.com; form-action https://app.convertkit.com https://app.kit.com; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Jonathan Boyle · Product Strategy &amp; Commercialization</title>
 <meta name="description" content="Jonathan Boyle, At The Helm. Product strategy and commercialization.">
 <link rel="canonical" href="https://atthehelm.io/">
@@ -27,7 +29,7 @@
 <meta name="twitter:description" content="Product strategy and commercialization.">
 <meta name="twitter:image" content="https://atthehelm.io/og-card.png">
 <meta name="twitter:image:alt" content="Jonathan Boyle's calling card: At The Helm, Product strategy and commercialization.">
-<script>document.documentElement.className+=' js';</script>
+<script src="/card-init.js"></script>
 <style>
 @font-face{font-family:"EB Garamond";src:url("fonts/eb-garamond-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"EB Garamond";src:url("fonts/eb-garamond-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
@@ -46,7 +48,20 @@ input{font:inherit;color:inherit;background:transparent;border:0;border-radius:0
 .card{position:relative;display:block;width:var(--w);aspect-ratio:1.6;--s:0px;background-color:var(--stock);
   background-image:radial-gradient(ellipse at 50% 40%,rgba(255,252,240,.7),rgba(255,252,240,0) 72%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1.5px 0 rgba(90,70,30,.12),inset 0 0 0 .5px rgba(90,70,30,.08);
-  clip-path:polygon(0 0,calc(100% - var(--s)) 0,100% var(--s),100% 100%,0 100%);transition:--s .52s cubic-bezier(.2,.9,.25,1.08)}
+}
+/* the visitor card's stock lives on its own clipped layer so the corner can fold without clipping the corner patch or flap */
+.vcard{background-color:transparent;background-image:none;box-shadow:none}
+.vcard>.stock{position:absolute;inset:0;z-index:0!important;pointer-events:none;background-color:var(--stock);
+  background-image:radial-gradient(ellipse at 50% 40%,rgba(255,252,240,.7),rgba(255,252,240,0) 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1.5px 0 rgba(90,70,30,.12),inset 0 0 0 .5px rgba(90,70,30,.08);
+  clip-path:polygon(0 0,calc(100% - var(--fold)) 0,100% var(--fold),100% 100%,0 100%)}
+.vcard>.stock::before{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:256px 256px;mix-blend-mode:multiply;opacity:var(--grain-o)}
+.vcard::before{display:none}
+/* flat corner patch: covers the pre-cut corner until the card is folded */
+.corner{position:absolute!important;z-index:3!important;top:0;right:0;width:var(--fold);height:var(--fold);pointer-events:none;background-color:var(--stock);
+  background-image:radial-gradient(ellipse at 50% 40%,rgba(255,252,240,.7),rgba(255,252,240,0) 72%),var(--grain);background-size:var(--w) auto,256px 256px;background-position:right top,0 0;
+  transform-origin:0 0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity 0s linear .5s}
+.tray[data-state=left] .vcard .corner{transform:scale(0);opacity:0}
 .card::before{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:256px 256px;mix-blend-mode:multiply;opacity:var(--grain-o);pointer-events:none;z-index:0}
 .card>*{position:relative;z-index:1}
 .ink{color:var(--ink);text-shadow:0 .7px 0 rgba(255,255,255,.85),0 -.45px 0 rgba(0,0,0,.14)}
@@ -58,16 +73,16 @@ a:focus-visible,button:focus-visible{outline:1px solid color-mix(in srgb,var(--s
 input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 99999s}
 ::selection{background:color-mix(in srgb,var(--ink) 16%,transparent)}
 @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 @media (max-width:640px){:root{--w:88vw;--fold:34px}body{padding:max(6vh,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) max(6vh,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}}
 .tray{display:flex;flex-direction:column;align-items:center;margin-top:-2vh}
 /* two cards share one cell: Jonathan's beneath, the visitor's laid on top */
 .stage{display:grid}
 .stage>.sheet{grid-area:1/1}
-.jsheet{transition:transform .62s cubic-bezier(.2,.8,.2,1)}
-.jcard{transition:filter .62s ease}
+.jsheet{transition:transform .48s cubic-bezier(.22,1,.36,1);will-change:transform;backface-visibility:hidden}
+.jcard::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(24,20,14,1);opacity:0;transition:opacity .48s cubic-bezier(.22,1,.36,1)}
 .tray[data-state=open] .jsheet,.tray[data-state=left] .jsheet{transform:translate(-24px,30px) rotate(-.8deg) scale(.98)}
-.tray[data-state=open] .jcard,.tray[data-state=left] .jcard{filter:brightness(.94)}
+.tray[data-state=open] .jcard::after,.tray[data-state=left] .jcard::after{opacity:.06}
 html:not(.js) .tray:has(#your-card:target) .jsheet{transform:translate(-24px,30px) rotate(-.8deg) scale(.98)}
 
 /* Jonathan's card: name, house, rule, line. Corners bare. */
@@ -78,14 +93,13 @@ html:not(.js) .tray:has(#your-card:target) .jsheet{transform:translate(-24px,30p
 .desc{text-transform:uppercase;font-size:clamp(.5rem,1.6vw,.6rem);letter-spacing:.2em;padding-left:.2em;font-weight:500;line-height:1.75;white-space:nowrap}
 
 /* the visitor's card: same stock, same size, blank until they write on it */
-.vsheet{display:none}
-.tray[data-state=open] .vsheet,.tray[data-state=left] .vsheet,.tray[data-state=closing] .vsheet,html:not(.js) #your-card:target{display:block}
-.tray[data-state=open] .vsheet{animation:laydown .62s cubic-bezier(.2,.8,.2,1) both}
-.tray[data-state=closing] .vsheet{animation:liftaway .38s cubic-bezier(.4,0,.7,1) both}
-@keyframes laydown{0%{opacity:0;transform:translate(12px,-20px) rotate(.6deg) scale(1.035)}30%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes liftaway{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(12px,-20px) rotate(.6deg) scale(1.035)}}
-.tray[data-state=left] .vcard{--s:var(--fold)}
-.flapwrap{position:absolute!important;z-index:4!important;top:0;right:0;width:var(--s);height:var(--s);pointer-events:none;filter:drop-shadow(-1px 1.5px 1.3px rgba(40,30,15,.30))}
+.vsheet{visibility:hidden;opacity:0;transform:translate3d(12px,-20px,0) rotate(.6deg) scale(1.035);transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .48s;will-change:transform,opacity;backface-visibility:hidden}
+.tray[data-state=open] .vsheet,.tray[data-state=left] .vsheet{visibility:visible;opacity:1;transform:none;transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .26s ease,visibility 0s}
+.tray[data-state=closing] .vsheet{visibility:visible;opacity:0}
+html:not(.js) #your-card:target{visibility:visible;opacity:1;transform:none}
+.flapwrap{position:absolute!important;z-index:4!important;top:0;right:0;width:var(--fold);height:var(--fold);pointer-events:none;transform-origin:0 0;transform:scale(0);opacity:0;
+  transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .12s ease;will-change:transform}
+.tray[data-state=left] .flapwrap{transform:scale(1);opacity:1}
 .flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 100%,0 100%);background-color:var(--stock);
   background-image:linear-gradient(225deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 49.2%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.5) 53.5%,rgba(255,255,255,0) 70%,rgba(70,55,30,.10) 100%),var(--grain);
   background-size:auto,256px 256px}
@@ -112,7 +126,8 @@ html:not(.js) .tray:has(#your-card:target) .jsheet{transform:translate(-24px,30p
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* the tray beneath the card */
-.below{margin-top:clamp(40px,7vh,64px);text-align:center;min-height:5.2rem}
+.below{margin-top:clamp(40px,7vh,64px);text-align:center;min-height:5.2rem;display:grid;justify-items:center;align-items:start}
+.below>*{grid-area:1/1}
 .row{display:flex;justify-content:center;align-items:center;gap:.3em;font-size:clamp(1rem,2.8vw,1.1rem);line-height:1.6}
 .dot{color:var(--silver-soft);font-style:normal}
 .gloss{max-width:38ch;margin:.35rem auto 0;padding:0 1.2em;text-align:center;font-style:italic;font-size:clamp(.86rem,2.5vw,.95rem);line-height:1.5;color:var(--silver-soft);text-wrap:balance}
@@ -121,12 +136,14 @@ html:not(.js) .tray:has(#your-card:target) .jsheet{transform:translate(-24px,30p
 
 .row2 .dot{font-size:.9rem;letter-spacing:0}
 .row2 a:hover,.row2 a:focus-visible{color:var(--silver)}
-.r-open,.r-left{display:none}
-.tray[data-state=open] .r-rest,.tray[data-state=left] .r-rest,.tray[data-state=closing] .r-rest{display:none}
-.tray[data-state=open] .r-open{display:flex;animation:rise .45s .25s cubic-bezier(.2,.8,.2,1) both}
-.tray[data-state=left] .r-left{display:flex;animation:rise .5s .45s cubic-bezier(.2,.8,.2,1) both}
-html:not(.js) .tray:has(#your-card:target) .r-rest{display:none}
-html:not(.js) .tray:has(#your-card:target) .r-open{display:flex}
+.r-rest,.r-open,.r-left{transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
+.r-open,.r-left{display:flex;opacity:0;visibility:hidden;transform:translateY(4px);pointer-events:none}
+.tray[data-state=open] .r-rest,.tray[data-state=left] .r-rest,.tray[data-state=closing] .r-rest{opacity:0;visibility:hidden;transform:translateY(-4px);pointer-events:none}
+.tray[data-state=closing] .r-rest{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.12s,.12s,0s}
+.tray[data-state=open] .r-open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.14s,.14s,0s}
+.tray[data-state=left] .r-left{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:.3s,.3s,0s}
+html:not(.js) .tray:has(#your-card:target) .r-rest{opacity:0;visibility:hidden}
+html:not(.js) .tray:has(#your-card:target) .r-open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .send[disabled]{cursor:progress;opacity:.7}
 .r-left .cal{display:none}
 .tray[data-flow=book] .r-left .cal{display:inline}
@@ -161,6 +178,7 @@ html:not(.js) .tray:has(#your-card:target) .r-open{display:flex}
 
   <div class="sheet vsheet" id="your-card">
     <form class="card vcard" id="vform" action="https://app.convertkit.com/forms/10166394/subscriptions" method="post" accept-charset="utf-8" aria-labelledby="vtitle">
+      <div class="stock" aria-hidden="true"></div>
       <h2 class="sr" id="vtitle">Your card</h2>
       <div class="vfront">
         <label class="sr" for="v-name">Your name</label>
@@ -174,6 +192,7 @@ html:not(.js) .tray:has(#your-card:target) .r-open{display:flex}
         <p class="vmsg ink" id="v-msg" role="status"></p>
       </div>
       <div class="hp" aria-hidden="true"><label for="v-website">Company website</label><input id="v-website" type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
+      <div class="corner" aria-hidden="true"></div>
       <div class="flapwrap" aria-hidden="true"><div class="flap"></div></div>
     </form>
   </div>
@@ -190,130 +209,6 @@ html:not(.js) .tray:has(#your-card:target) .r-open{display:flex}
 </div>
 
 </main>
-<script>
-(function(){
-  'use strict';
-  var tray=document.getElementById('tray'),jsheet=document.getElementById('jsheet'),jcard=document.getElementById('jonathan');
-  var form=document.getElementById('vform'),nameIn=document.getElementById('v-name'),emailIn=document.getElementById('v-email');
-  var note=document.getElementById('v-note'),msg=document.getElementById('v-msg'),send=document.getElementById('v-send');
-  var back=document.getElementById('v-back'),ret=document.getElementById('v-ret'),calLink=document.getElementById('v-cal');
-  var hp=document.getElementById('v-website'),ask=document.getElementById('ask'),leave=document.getElementById('leave');
-  var rest=document.querySelector('.r-rest');
-  var KIT=form.getAttribute('action'),CAL='https://cal.com/atthehelm/product-leadership';
-  var params=new URLSearchParams(location.search);
-  var preview=params.has('preview');
-  var simulateKit=preview||location.protocol==='file:';
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COPY={
-    notes:{note:'For The Helm, notes on product and growth. Used only to send the notes.',action:'Leave your card',done:'Card left. Check your inbox to confirm.'},
-    book:{note:'For thirty minutes with Jonathan. Your details carry into the calendar.',action:'Continue to calendar',done:'Card left. Opening the calendar.'}
-  };
-  var flow='notes',opener=null,busy=false,timer=0;
-  form.noValidate=true;
-
-  function state(){return tray.getAttribute('data-state');}
-  function setState(s){tray.setAttribute('data-state',s);}
-  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
-  /* long names shrink to fit the card rather than scroll off it */
-  function fit(){
-    nameIn.style.fontSize='';
-    var base=parseFloat(getComputedStyle(nameIn).fontSize),s=base;
-    var floor=Math.max(16,base*.55);while(nameIn.scrollWidth>nameIn.clientWidth+1&&s>floor){s=Math.max(floor,s-1);nameIn.style.fontSize=s+'px';}
-  }
-  function clearErr(){
-    [nameIn,emailIn].forEach(function(i){i.removeAttribute('aria-invalid');});
-    note.classList.remove('is-err');note.textContent=COPY[flow].note;
-  }
-  function err(field,text,html){
-    field.setAttribute('aria-invalid','true');note.classList.add('is-err');
-    if(html){note.innerHTML=html;}else{note.textContent=text;}
-    field.focus();
-  }
-  function setEditable(on){[nameIn,emailIn].forEach(function(i){i.readOnly=!on;i.tabIndex=on?0:-1;});}
-  function hideJonathan(on){
-    jcard.inert=on;rest.inert=on;
-    if(on){jsheet.setAttribute('aria-hidden','true');}else{jsheet.removeAttribute('aria-hidden');}
-  }
-
-  function openCard(f,from){
-    if(state()!=='rest'){return;}
-    clearTimeout(timer);flow=f;opener=from||null;
-    tray.setAttribute('data-flow',f);
-    form.reset();nameIn.style.fontSize='';setEditable(true);busy=false;send.disabled=false;form.removeAttribute('aria-busy');
-    clearErr();send.textContent=COPY[f].action;msg.textContent='';
-    hideJonathan(true);setState('open');
-    setTimeout(function(){nameIn.focus({preventScroll:true});},reduce?0:260);
-  }
-  function closeCard(){
-    var s=state();
-    if(s==='rest'||s==='closing'||busy){return;}
-    clearTimeout(timer);setState('closing');hideJonathan(false);
-    if(location.hash==='#your-card'){history.replaceState(null,'',location.pathname+location.search);}
-    setTimeout(function(){
-      if(state()!=='closing'){return;}
-      setState('rest');(opener||ask).focus({preventScroll:true});
-    },reduce?0:380);
-  }
-  function leaveCard(){
-    setEditable(false);msg.textContent=COPY[flow].done;setState('left');
-    setTimeout(function(){(flow==='book'?calLink:ret).focus({preventScroll:true});},reduce?0:750);
-  }
-  function sendKit(n,m){
-    if(simulateKit){return wait(650);} /* local preview: nothing is sent */
-    var body=new FormData();
-    body.append('email_address',m);
-    body.append('fields[first_name]',n);
-    return fetch(KIT,{method:'POST',body:body,headers:{'Accept':'application/json'},credentials:'omit'}).then(function(r){
-      return r.json().catch(function(){return {};}).then(function(j){
-        if(j&&j.status==='quarantined'){throw 'challenge';}
-        if(!r.ok||(j&&j.status&&j.status!=='success')){throw 'failed';}
-      });
-    });
-  }
-
-  ask.addEventListener('click',function(e){
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){return;}
-    e.preventDefault();openCard('book',ask);
-  });
-  leave.addEventListener('click',function(e){e.preventDefault();openCard('notes',leave);});
-  back.addEventListener('click',function(e){e.preventDefault();closeCard();});
-  ret.addEventListener('click',function(e){e.preventDefault();closeCard();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(state()==='open'||state()==='left')){closeCard();}});
-  nameIn.addEventListener('input',function(){fit();if(note.classList.contains('is-err')){clearErr();}});
-  emailIn.addEventListener('input',function(){if(note.classList.contains('is-err')){clearErr();}});
-  window.addEventListener('resize',function(){if(state()!=='rest'){fit();}});
-
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(busy||state()!=='open'){return;}
-    var n=nameIn.value.replace(/\s+/g,' ').trim(),m=emailIn.value.trim();
-    if(!n){err(nameIn,'Please add your name to the card.');return;}
-    if(!m){err(emailIn,'Please add your email.');return;}
-    if(!emailIn.checkValidity()){err(emailIn,'That email does not look quite right.');return;}
-    nameIn.value=n;emailIn.value=m;fit();
-    if(hp.value){leaveCard();return;} /* a bot filled the hidden field: send nothing */
-    if(flow==='book'){
-      var url=CAL+'?name='+encodeURIComponent(n)+'&email='+encodeURIComponent(m);
-      calLink.href=url;leaveCard();
-      if(!preview){timer=setTimeout(function(){window.location.assign(url);},reduce?150:750);}
-      return;
-    }
-    busy=true;send.disabled=true;form.setAttribute('aria-busy','true');send.textContent='Leaving your card\u2026';
-    sendKit(n,m).then(function(){
-      busy=false;form.removeAttribute('aria-busy');leaveCard();
-    },function(reason){
-      busy=false;send.disabled=false;form.removeAttribute('aria-busy');send.textContent=COPY.notes.action;
-      if(reason==='challenge'){HTMLFormElement.prototype.submit.call(form);return;} /* Kit wants a human check: hand over to Kit's own page */
-      err(emailIn,'',"That card did not reach the tray. Please try once more, or write to <a href=\"mailto:jon@atthehelm.io\">jon@atthehelm.io</a>.");
-    });
-  });
-
-  if(location.hash==='#your-card'){openCard('notes',leave);}
-  /* back from the calendar via the browser's back button: Jonathan's card again */
-  window.addEventListener('pageshow',function(e){
-    if(e.persisted&&state()!=='rest'){busy=false;setState('rest');hideJonathan(false);}
-  });
-})();
-</script>
+<script src="/card.js"></script>
 </body>
 </html>
