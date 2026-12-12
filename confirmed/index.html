@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time set · Jonathan Boyle</title>
+<meta name="description" content="Time set. See you then. A calendar invitation is on its way.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://atthehelm.io/confirmed">
+<meta name="theme-color" content="#2f3335">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/eb-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+@font-face{font-family:"EB Garamond";src:url("/fonts/eb-garamond-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"EB Garamond";src:url("/fonts/eb-garamond-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"EB Garamond";src:url("/fonts/eb-garamond-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:block}
+@property --s{syntax:'<length>';inherits:true;initial-value:0px}
+:root{--stock:#f6efdf;--ink:#1c1812;--graphite:#665f52;--silver:#d3d6d6;--silver-soft:#b4b9bb;--fold:46px;--grain-o:.5;--w:min(580px,88vw);
+--grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'256'%20height%3D'256'%3E%3Cfilter%20id%3D'n'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'1.5'%20numOctaves%3D'2'%20seed%3D'11'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%20.30%20%200%200%200%200%20.26%20%200%200%200%200%20.20%20%20.9%200%200%200%20-.33'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#2f3335 radial-gradient(ellipse at 50% 42%,#464c4f 0%,#33383a 50%,#222527 100%);-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;min-height:100dvh;display:grid;place-items:center;padding:max(6vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(7vh,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));font-family:"EB Garamond",Garamond,"Times New Roman",serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;font-feature-settings:"kern","liga"}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+input{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;outline:0;margin:0;-webkit-appearance:none;appearance:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.sheet{filter:drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 18px 22px rgba(0,0,0,.40))}
+.card{position:relative;display:block;width:var(--w);aspect-ratio:1.6;--s:0px;background-color:var(--stock);
+  background-image:radial-gradient(ellipse at 50% 40%,rgba(255,252,240,.7),rgba(255,252,240,0) 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1.5px 0 rgba(90,70,30,.12),inset 0 0 0 .5px rgba(90,70,30,.08);
+  clip-path:polygon(0 0,calc(100% - var(--s)) 0,100% var(--s),100% 100%,0 100%);transition:--s .52s cubic-bezier(.2,.9,.25,1.08)}
+.card::before{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:256px 256px;mix-blend-mode:multiply;opacity:var(--grain-o);pointer-events:none;z-index:0}
+.card>*{position:relative;z-index:1}
+.ink{color:var(--ink);text-shadow:0 .7px 0 rgba(255,255,255,.85),0 -.45px 0 rgba(0,0,0,.14)}
+.rule{width:1.9rem;height:0;border-top:.6px solid color-mix(in srgb,var(--ink) 65%,transparent)}
+/* quiet requests set on the pewter tray, never on the card */
+.t{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 .6em;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--silver);font-style:italic;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:.34em;text-decoration-color:color-mix(in srgb,var(--silver) 38%,transparent);transition:color .2s,text-decoration-color .2s}
+.t:hover,.t:focus-visible{color:#f1f1ee;text-decoration-color:color-mix(in srgb,#f1f1ee 80%,transparent)}
+a:focus-visible,button:focus-visible{outline:1px solid color-mix(in srgb,var(--silver) 70%,transparent);outline-offset:2px;border-radius:1px}
+input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 99999s}
+::selection{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+@media (max-width:640px){:root{--w:88vw;--fold:34px}body{padding:max(6vh,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) max(6vh,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}}
+.tray{display:flex;flex-direction:column;align-items:center;margin-top:-2vh}
+.below{margin-top:clamp(40px,7vh,64px);text-align:center;min-height:5.2rem;font-size:clamp(1rem,2.8vw,1.1rem);line-height:1.6}
+@media (max-height:520px) and (orientation:landscape){:root{--w:min(430px,64vw)}body{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}.below{margin-top:20px;min-height:0}}
+.card{--s:var(--fold)}
+@media (prefers-reduced-motion:no-preference){.card{animation:crease .62s .45s cubic-bezier(.2,.9,.25,1.08) both}}
+@keyframes crease{from{--s:0px}to{--s:var(--fold)}}
+.flapwrap{position:absolute!important;z-index:4!important;top:0;right:0;width:var(--s);height:var(--s);pointer-events:none;filter:drop-shadow(-1px 1.5px 1.3px rgba(40,30,15,.30))}
+.flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 100%,0 100%);background-color:var(--stock);
+  background-image:linear-gradient(225deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 49.2%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.5) 53.5%,rgba(255,255,255,0) 70%,rgba(70,55,30,.10) 100%),var(--grain);
+  background-size:auto,256px 256px}
+/* Jonathan's engraved card, left in return, its block lifted to leave room for the penciled line */
+.front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 7% 13%;text-align:center}
+.name{font-weight:400;font-size:clamp(1.7rem,6.4vw,2.55rem);letter-spacing:.012em;line-height:1}
+.helm{margin-top:.5em;font-style:italic;font-size:clamp(.92rem,2.6vw,1.08rem)}
+.front .rule{margin:1.3em 0 1.15em}
+.desc{text-transform:uppercase;font-size:clamp(.5rem,1.6vw,.6rem);letter-spacing:.2em;padding-left:.2em;font-weight:500;line-height:1.75;white-space:nowrap}
+/* the note in graphite pencil, lower right, clear of the fold */
+.pencil{position:absolute;right:9.5%;bottom:11%;transform:rotate(-1.4deg);transform-origin:100% 50%;font-style:italic;font-weight:400;font-size:clamp(1rem,2.9vw,1.2rem);line-height:1.2;color:rgba(68,64,58,.84);white-space:nowrap;letter-spacing:.01em}
+@media (max-width:640px){.desc{font-size:.56rem;letter-spacing:.18em;white-space:normal;text-wrap:balance;max-width:26em}.pencil{right:9%;bottom:11.5%}}
+@media (max-height:520px) and (orientation:landscape){.name{font-size:1.9rem}.helm{font-size:.95rem}.desc{font-size:.52rem}}
+.gloss{margin:0 auto .05rem;padding:0 1.2em;text-align:center;font-style:italic;font-size:clamp(.86rem,2.5vw,.95rem);line-height:1.5;color:var(--silver-soft);text-wrap:balance}
+</style>
+</head>
+<body>
+<main class="tray">
+  <div class="sheet"><section class="card" aria-labelledby="jname">
+    <div class="front">
+      <h1 class="name ink" id="jname">Jonathan Boyle</h1>
+      <p class="helm ink">At The Helm</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="desc ink">Product Strategy &amp; Commercialization</p>
+    </div>
+    <p class="pencil">Time set. See you then.</p>
+    <div class="flapwrap" aria-hidden="true"><div class="flap"></div></div>
+  </section></div>
+  <div class="below">
+    <p class="gloss">A calendar invitation is on its way.</p>
+    <p><a class="t" href="/">Return to Jonathan's card</a></p>
+  </div>
+</main>
+</body>
+</html>
